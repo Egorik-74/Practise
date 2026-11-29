@@ -2,12 +2,14 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Новый клиент"
-        Height="560" Width="460"
-        ResizeMode="NoResize"
+        Height="640" Width="480"
+        MinHeight="600" MinWidth="440"
+        ResizeMode="CanMinimize"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource BrandLightGrayBrush}">
 
-    <Border Style="{StaticResource Card}" Margin="20">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <Border Style="{StaticResource Card}">
         <StackPanel>
             <TextBlock Text="Добавление клиента"
                        Style="{StaticResource HeaderText}" Margin="0,0,0,16"/>
@@ -54,5 +56,6 @@
                         Click="BtnSave_Click"/>
             </StackPanel>
         </StackPanel>
-    </Border>
+        </Border>
+    </ScrollViewer>
 </Window>
