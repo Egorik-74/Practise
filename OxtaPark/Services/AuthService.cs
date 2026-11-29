@@ -30,7 +30,7 @@ namespace OxtaPark.Services
 
         // ── Core login logic ────────────────────────────────────────────
         /// <summary>
-        /// Attempts to authenticate a user.
+        /// Attempts to authenticate an employee.
         /// Returns the matching <see cref="Employee"/> on success,
         /// or throws <see cref="AuthException"/> with the reason on failure.
         /// </summary>
@@ -40,7 +40,6 @@ namespace OxtaPark.Services
             {
                 conn.Open();
 
-                // 1. Fetch employee by login
                 const string sql = @"
                     SELECT e.EmployeeID, e.RoleID, r.RoleName, e.FullName,
                            e.Login, e.PasswordHash, e.IsBlocked, e.FailedAttempts
@@ -48,7 +47,11 @@ namespace OxtaPark.Services
                     JOIN   Roles     r ON r.RoleID = e.RoleID
                     WHERE  e.Login = @login";
 
-                Employee emp = null;
+                Employee emp        = null;
+                string  storedHash  = null;
+                bool    isBlocked   = false;
+
+                // 1. Look up the employee record
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@login", login);
@@ -56,6 +59,8 @@ namespace OxtaPark.Services
                     {
                         if (reader.Read())
                         {
+                            isBlocked  = (bool)reader["IsBlocked"];
+                            storedHash = reader["PasswordHash"].ToString();
                             emp = new Employee
                             {
                                 EmployeeID     = reader["EmployeeID"].ToString(),
@@ -63,87 +68,72 @@ namespace OxtaPark.Services
                                 RoleName       = reader["RoleName"].ToString(),
                                 FullName       = reader["FullName"].ToString(),
                                 Login          = reader["Login"].ToString(),
-                                IsBlocked      = (bool)reader["IsBlocked"],
+                                IsBlocked      = isBlocked,
                                 FailedAttempts = (int)reader["FailedAttempts"]
                             };
-                            string storedHash = reader["PasswordHash"].ToString();
-                            emp = emp.IsBlocked
-                                ? throw new AuthException("Учётная запись заблокирована.")
-                                : storedHash.Equals(HashPassword(plainPassword),
-                                                    StringComparison.OrdinalIgnoreCase)
-                                    ? emp
-                                    : null;    // wrong password – handled below
                         }
                     }
                 }
 
-                // 2. Employee not found at all
-                if (emp == null && !ExistsByLogin(conn, login))
+                // 2. Unknown login
+                if (emp == null)
                 {
                     WriteHistory(conn, null, login, false);
                     throw new AuthException("Неверный логин или пароль.");
                 }
 
-                // 3. Wrong password for a known employee
-                if (emp == null)
+                // 3. Account blocked
+                if (isBlocked)
                 {
-                    int fails = IncrementFails(conn, login);
-                    WriteHistory(conn, GetEmployeeIDByLogin(conn, login), login, false);
+                    WriteHistory(conn, emp.EmployeeID, login, false);
+                    throw new AuthException("Учётная запись заблокирована.");
+                }
+
+                // 4. Wrong password
+                if (!storedHash.Equals(HashPassword(plainPassword),
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    int fails = IncrementFails(conn, emp.EmployeeID);
+                    WriteHistory(conn, emp.EmployeeID, login, false);
+
                     if (fails >= MaxFailedAttempts)
                     {
-                        BlockAccount(conn, login);
+                        BlockAccount(conn, emp.EmployeeID);
                         throw new AuthException(
-                            $"Превышено число попыток ({MaxFailedAttempts}). Учётная запись заблокирована.");
+                            $"Превышено число попыток ({MaxFailedAttempts}). " +
+                            "Учётная запись заблокирована.");
                     }
+
                     throw new AuthException(
                         $"Неверный пароль. Осталось попыток: {MaxFailedAttempts - fails}.");
                 }
 
-                // 4. Success – reset failed counter, write history
+                // 5. Success
                 ResetFails(conn, emp.EmployeeID);
                 WriteHistory(conn, emp.EmployeeID, login, true);
                 return emp;
             }
         }
 
-        // ── Helpers ────────────────────────────────────────────────────
-        private static bool ExistsByLogin(SqlConnection conn, string login)
+        // ── Helpers ─────────────────────────────────────────────────────
+        private static int IncrementFails(SqlConnection conn, string employeeID)
         {
             using (var cmd = new SqlCommand(
-                "SELECT COUNT(1) FROM Employees WHERE Login=@l", conn))
+                "UPDATE Employees SET FailedAttempts = FailedAttempts + 1 " +
+                "WHERE EmployeeID = @id; " +
+                "SELECT FailedAttempts FROM Employees WHERE EmployeeID = @id", conn))
             {
-                cmd.Parameters.AddWithValue("@l", login);
-                return (int)cmd.ExecuteScalar() > 0;
-            }
-        }
-
-        private static string GetEmployeeIDByLogin(SqlConnection conn, string login)
-        {
-            using (var cmd = new SqlCommand(
-                "SELECT EmployeeID FROM Employees WHERE Login=@l", conn))
-            {
-                cmd.Parameters.AddWithValue("@l", login);
-                return cmd.ExecuteScalar()?.ToString();
-            }
-        }
-
-        private static int IncrementFails(SqlConnection conn, string login)
-        {
-            using (var cmd = new SqlCommand(
-                "UPDATE Employees SET FailedAttempts=FailedAttempts+1 WHERE Login=@l;" +
-                "SELECT FailedAttempts FROM Employees WHERE Login=@l", conn))
-            {
-                cmd.Parameters.AddWithValue("@l", login);
+                cmd.Parameters.AddWithValue("@id", employeeID);
                 return (int)cmd.ExecuteScalar();
             }
         }
 
-        private static void BlockAccount(SqlConnection conn, string login)
+        private static void BlockAccount(SqlConnection conn, string employeeID)
         {
             using (var cmd = new SqlCommand(
-                "UPDATE Employees SET IsBlocked=1 WHERE Login=@l", conn))
+                "UPDATE Employees SET IsBlocked = 1 WHERE EmployeeID = @id", conn))
             {
-                cmd.Parameters.AddWithValue("@l", login);
+                cmd.Parameters.AddWithValue("@id", employeeID);
                 cmd.ExecuteNonQuery();
             }
         }
@@ -151,7 +141,7 @@ namespace OxtaPark.Services
         private static void ResetFails(SqlConnection conn, string employeeID)
         {
             using (var cmd = new SqlCommand(
-                "UPDATE Employees SET FailedAttempts=0 WHERE EmployeeID=@id", conn))
+                "UPDATE Employees SET FailedAttempts = 0 WHERE EmployeeID = @id", conn))
             {
                 cmd.Parameters.AddWithValue("@id", employeeID);
                 cmd.ExecuteNonQuery();
@@ -162,8 +152,8 @@ namespace OxtaPark.Services
                                          string employeeID, string login, bool success)
         {
             const string sql = @"
-                INSERT INTO LoginHistory(EmployeeID, Login, LoginTime, LoginResult)
-                VALUES(@empID, @login, GETDATE(), @result)";
+                INSERT INTO LoginHistory (EmployeeID, Login, LoginTime, LoginResult)
+                VALUES (@empID, @login, GETDATE(), @result)";
 
             using (var cmd = new SqlCommand(sql, conn))
             {
