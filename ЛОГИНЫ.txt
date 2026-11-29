@@ -1,0 +1,32 @@
+Учётные записи системы Охта Парк
+==================================
+
+АДМИНИСТРАТОР
+  Логин:  fedorov@namecomp.ru
+  Пароль: 8ntwUp
+
+СТАРШИЙ СМЕНЫ
+  Логин:  mironov@namecomp.ru
+  Пароль: YOyhfR
+
+  Логин:  ignatov@namecomp.ru
+  Пароль: rwVDh9
+
+ПРОДАВЕЦ
+  Логин:  Ivanov@namecomp.ru
+  Пароль: 2L6KZG
+
+  Логин:  petrov@namecomp.ru
+  Пароль: uzWC67
+
+  Логин:  hohlov@namecomp.ru
+  Пароль: LdNyos
+
+  Логин:  strelkov@namecomp.ru
+  Пароль: gynQMT
+
+  Логин:  belyeva@namecomp.ru
+  Пароль: AtnDjr
+
+  Логин:  smirnova@namecomp.ru
+  Пароль: JlFRCZ
