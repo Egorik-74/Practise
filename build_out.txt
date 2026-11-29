@@ -1,0 +1,2 @@
+
+C:\Project\OxtaPark\OxtaPark\Views\SalesWindow.xaml.cs(197,31): error CS1061: "TextBlock" не содержит определения "Clear", и не удалось найти доступный метод расширения "Clear", принимающий тип "TextBlock" в качестве первого аргумента (возможно, пропущена директива using или ссылка на сборку). [C:\Project\OxtaPark\OxtaPark\OxtaPark.csproj]

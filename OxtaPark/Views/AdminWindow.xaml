@@ -1,0 +1,78 @@
+<Window x:Class="OxtaPark.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Охта Парк — Администратор"
+        Height="680" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrandLightGrayBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top bar -->
+        <Border Grid.Row="0" Background="{StaticResource BrandBlueBrush}">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="ОХТА ПАРК" FontFamily="Segoe UI" FontSize="20"
+                               FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="TxtRole" FontFamily="Segoe UI" FontSize="13"
+                               Foreground="#AACCEE" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtTimer" FontFamily="Segoe UI" FontSize="12"
+                               Foreground="#AACCEE" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                    <Button Content="Выйти" Style="{StaticResource PrimaryButton}"
+                            Height="32" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="История входов в систему"
+                       Style="{StaticResource HeaderText}" Margin="0,0,0,16"/>
+
+            <!-- Filter bar -->
+            <Grid Grid.Row="1" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtFilter" Grid.Column="0" Style="{StaticResource InputBox}"
+                         Margin="0,0,8,0"
+                         Text="" ToolTip="Фильтр по логину"/>
+                <Button Grid.Column="1" Content="Найти"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,8,0" Click="BtnSearch_Click"/>
+                <Button Grid.Column="2" Content="Сбросить"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnReset_Click"/>
+            </Grid>
+
+            <!-- Data grid -->
+            <DataGrid x:Name="DgHistory" Grid.Row="2">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#"          Binding="{Binding LogID}"       Width="50"/>
+                    <DataGridTextColumn Header="Логин"      Binding="{Binding Login}"        Width="180"/>
+                    <DataGridTextColumn Header="ФИО"        Binding="{Binding FullName}"     Width="200"/>
+                    <DataGridTextColumn Header="Дата/Время" Binding="{Binding LoginTime, StringFormat='{}{0:dd.MM.yyyy HH:mm:ss}'}" Width="160"/>
+                    <DataGridTextColumn Header="Результат"  Binding="{Binding LoginResult}"  Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
