@@ -11,3 +11,7 @@ OxtaPark/obj/
 # OS
 Thumbs.db
 desktop.ini
+
+# Temp build/test output
+*.txt
+!README.md
