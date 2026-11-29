@@ -100,12 +100,10 @@ namespace OxtaPark.Services
                     {
                         BlockAccount(conn, emp.EmployeeID);
                         throw new AuthException(
-                            $"Превышено число попыток ({MaxFailedAttempts}). " +
-                            "Учётная запись заблокирована.");
+                            "Превышено число попыток. Учётная запись заблокирована.");
                     }
 
-                    throw new AuthException(
-                        $"Неверный пароль. Осталось попыток: {MaxFailedAttempts - fails}.");
+                    throw new AuthException("Неверный логин или пароль.");
                 }
 
                 // 5. Success
