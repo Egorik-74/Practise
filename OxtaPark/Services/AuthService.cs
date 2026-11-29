@@ -103,7 +103,8 @@ namespace OxtaPark.Services
                             "Превышено число попыток. Учётная запись заблокирована.");
                     }
 
-                    throw new AuthException("Неверный логин или пароль.");
+                    throw new AuthException(
+                        $"Неверный пароль. Осталось попыток: {MaxFailedAttempts - fails}.");
                 }
 
                 // 5. Success
