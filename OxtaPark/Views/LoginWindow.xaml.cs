@@ -123,7 +123,22 @@ namespace OxtaPark.Views
             Close();
         }
 
-        // ── Helpers ──────────────────────────────────────────────────────
+        // ── Enter key support ────────────────────────────────────────────
+        public void TxtLogin_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter) PbPassword.Focus();
+        }
+
+        public void PbPassword_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter) TxtCaptchaInput.Focus();
+        }
+
+        public void TxtCaptchaInput_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter) BtnLogin_Click(sender, e);
+        }
+
         private void ShowError(string message)
         {
             TxtError.Text = message;

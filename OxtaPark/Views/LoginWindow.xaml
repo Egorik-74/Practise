@@ -37,12 +37,14 @@
                     <!-- Login -->
                     <TextBlock Text="Логин" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
                     <TextBox x:Name="TxtLogin" Style="{StaticResource InputBox}"
-                             Margin="0,0,0,14"/>
+                             Margin="0,0,0,14"
+                             KeyDown="TxtLogin_KeyDown"/>
 
                     <!-- Password -->
                     <TextBlock Text="Пароль" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
                     <PasswordBox x:Name="PbPassword" Style="{StaticResource InputPassword}"
-                                 Margin="0,0,0,14"/>
+                                 Margin="0,0,0,14"
+                                 KeyDown="PbPassword_KeyDown"/>
 
                     <!-- CAPTCHA display -->
                     <TextBlock Text="Введите код с картинки"
@@ -66,7 +68,8 @@
 
                     <!-- CAPTCHA input -->
                     <TextBox x:Name="TxtCaptchaInput" Style="{StaticResource InputBox}"
-                             Margin="0,0,0,18" MaxLength="6"/>
+                             Margin="0,0,0,18" MaxLength="6"
+                             KeyDown="TxtCaptchaInput_KeyDown"/>
 
                     <!-- Error message -->
                     <TextBlock x:Name="TxtError" Foreground="#CC0000" FontSize="12"

@@ -24,6 +24,7 @@ namespace OxtaPark.Views
             InitializeComponent();
             _currentUser = employee;
             TxtRole.Text = $"{employee.FullName}  |  {employee.RoleName}";
+            Title = $"Охта Парк — {employee.RoleName}";
             LoadServices();
             LoadAllClients();
             StartTimer();
