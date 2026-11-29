@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Top bar -->
+        <!-- ── Top bar ──────────────────────────────────────────────── -->
         <Border Grid.Row="0" Background="{StaticResource BrandBlueBrush}">
             <Grid Margin="20,0">
                 <Grid.ColumnDefinitions>
@@ -35,109 +35,155 @@
             </Grid>
         </Border>
 
-        <!-- Main content: left = order form, right = clients list -->
-        <Grid Grid.Row="1" Margin="20">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="16"/>
-                <ColumnDefinition Width="3*"/>
-            </Grid.ColumnDefinitions>
+        <!-- ── Tab control ──────────────────────────────────────────── -->
+        <TabControl Grid.Row="1" Margin="20" Background="Transparent" BorderThickness="0">
 
-            <!-- ── Left: New Order ─────────────────────────────────────── -->
-            <Border Grid.Column="0" Style="{StaticResource Card}" VerticalAlignment="Top">
-                <StackPanel>
-                    <TextBlock Text="Оформление заказа"
-                               Style="{StaticResource HeaderText}" Margin="0,0,0,16"/>
-
-                    <!-- Client search -->
-                    <TextBlock Text="Клиент" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
-                    <Grid Margin="0,0,0,4">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtClientSearch" Grid.Column="0"
-                                 Style="{StaticResource InputBox}" Margin="0,0,8,0"
-                                 ToolTip="Код или ФИО клиента"/>
-                        <Button Grid.Column="1" Content="Найти"
-                                Style="{StaticResource SecondaryButton}"
-                                Click="BtnFindClient_Click"/>
-                    </Grid>
-                    <TextBlock x:Name="TxtClientInfo" FontFamily="Segoe UI" FontSize="12"
-                               Foreground="{StaticResource BrandBlueBrush}"
-                               Margin="0,0,0,8" TextWrapping="Wrap"/>
-                    <Button Content="+ Новый клиент"
-                            Style="{StaticResource SecondaryButton}"
-                            HorizontalAlignment="Left"
-                            Margin="0,0,0,16" Click="BtnNewClient_Click"/>
-
-                    <!-- Service search & list -->
-                    <TextBlock Text="Услуги" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
-                    <Grid Margin="0,0,0,4">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtServiceSearch" Grid.Column="0"
-                                 Style="{StaticResource InputBox}" Margin="0,0,8,0"/>
-                        <Button Grid.Column="1" Content="Найти"
-                                Style="{StaticResource SecondaryButton}"
-                                Click="BtnSearchService_Click"/>
-                    </Grid>
-                    <ListBox x:Name="LbServices" Height="140" Margin="0,0,0,4"
-                             SelectionMode="Multiple"
-                             FontFamily="Segoe UI" FontSize="12"
-                             DisplayMemberPath="ServiceName"/>
-                    <TextBlock Text="Удерживайте Ctrl для выбора нескольких услуг"
-                               FontFamily="Segoe UI" FontSize="11" Foreground="Gray"
-                               Margin="0,0,0,12"/>
-
-                    <!-- Rental time -->
-                    <TextBlock Text="Время проката (мин.)"
-                               Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
-                    <TextBox x:Name="TxtMinutes" Style="{StaticResource InputBox}"
-                             Margin="0,0,0,16" Text="60"/>
-
-                    <Button Content="Оформить заказ"
-                            Style="{StaticResource PrimaryButton}"
-                            HorizontalAlignment="Stretch"
-                            Click="BtnCreateOrder_Click"/>
-                </StackPanel>
-            </Border>
-
-            <!-- ── Right: Clients list ─────────────────────────────────── -->
-            <Grid Grid.Column="2">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0" Text="Все клиенты"
-                           Style="{StaticResource HeaderText}" Margin="0,0,0,12"/>
-
-                <Grid Grid.Row="1" Margin="0,0,0,8">
+            <!-- ── Tab 1: New order ─────────────────────────────────── -->
+            <TabItem Header="Оформление заказа" FontFamily="Segoe UI" FontSize="13">
+                <Grid Margin="0,16,0,0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="3*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Name="TxtAllClientsSearch" Grid.Column="0"
-                             Style="{StaticResource InputBox}" Margin="0,0,8,0"/>
-                    <Button Grid.Column="1" Content="Найти"
-                            Style="{StaticResource SecondaryButton}"
-                            Click="BtnSearchAllClients_Click"/>
-                </Grid>
 
-                <DataGrid x:Name="DgClients" Grid.Row="2"
-                          MouseDoubleClick="DgClients_MouseDoubleClick">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Код"       Binding="{Binding ClientCode}" Width="80"/>
-                        <DataGridTextColumn Header="ФИО"       Binding="{Binding FullName}"   Width="*"/>
-                        <DataGridTextColumn Header="Email"     Binding="{Binding Email}"      Width="180"/>
-                        <DataGridTextColumn Header="Телефон"   Binding="{Binding Phone}"      Width="120"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Grid>
-        </Grid>
+                    <!-- Left: order form -->
+                    <Border Grid.Column="0" Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Новый заказ"
+                                       Style="{StaticResource HeaderText}" Margin="0,0,0,16"/>
+
+                            <!-- Client search -->
+                            <TextBlock Text="Клиент" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtClientSearch" Grid.Column="0"
+                                         Style="{StaticResource InputBox}" Margin="0,0,8,0"
+                                         ToolTip="Код или ФИО клиента"/>
+                                <Button Grid.Column="1" Content="Найти"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Click="BtnFindClient_Click"/>
+                            </Grid>
+                            <TextBlock x:Name="TxtClientInfo" FontFamily="Segoe UI" FontSize="12"
+                                       Foreground="{StaticResource BrandBlueBrush}"
+                                       Margin="0,0,0,8" TextWrapping="Wrap"/>
+                            <Button Content="+ Новый клиент"
+                                    Style="{StaticResource SecondaryButton}"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,0,0,16" Click="BtnNewClient_Click"/>
+
+                            <!-- Services -->
+                            <TextBlock Text="Услуги" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtServiceSearch" Grid.Column="0"
+                                         Style="{StaticResource InputBox}" Margin="0,0,8,0"/>
+                                <Button Grid.Column="1" Content="Найти"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Click="BtnSearchService_Click"/>
+                            </Grid>
+                            <ListBox x:Name="LbServices" Height="150" Margin="0,0,0,4"
+                                     SelectionMode="Multiple"
+                                     FontFamily="Segoe UI" FontSize="12"
+                                     DisplayMemberPath="ServiceName"/>
+                            <TextBlock Text="Удерживайте Ctrl для выбора нескольких услуг"
+                                       FontFamily="Segoe UI" FontSize="11" Foreground="Gray"
+                                       Margin="0,0,0,12"/>
+
+                            <!-- Rental time -->
+                            <TextBlock Text="Время проката (мин.)"
+                                       Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtMinutes" Style="{StaticResource InputBox}"
+                                     Margin="0,0,0,16" Text="60"/>
+
+                            <Button Content="Оформить заказ"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="40" HorizontalAlignment="Stretch"
+                                    Click="BtnCreateOrder_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right: clients list -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Все клиенты"
+                                   Style="{StaticResource HeaderText}" Margin="0,0,0,12"/>
+
+                        <Grid Grid.Row="1" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtAllClientsSearch" Grid.Column="0"
+                                     Style="{StaticResource InputBox}" Margin="0,0,8,0"/>
+                            <Button Grid.Column="1" Content="Найти"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Click="BtnSearchAllClients_Click"/>
+                        </Grid>
+
+                        <DataGrid x:Name="DgClients" Grid.Row="2"
+                                  MouseDoubleClick="DgClients_MouseDoubleClick">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Код"     Binding="{Binding ClientCode}" Width="80"/>
+                                <DataGridTextColumn Header="ФИО"     Binding="{Binding FullName}"   Width="*"/>
+                                <DataGridTextColumn Header="Email"   Binding="{Binding Email}"      Width="180"/>
+                                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}"      Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ── Tab 2: Orders ────────────────────────────────────── -->
+            <TabItem Header="Заказы" FontFamily="Segoe UI" FontSize="13"
+                     GotFocus="TabOrders_GotFocus">
+                <Grid Margin="0,16,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="История заказов"
+                                   Style="{StaticResource HeaderText}" Margin="0,0,16,0"/>
+                        <Button Content="Обновить"
+                                Style="{StaticResource SecondaryButton}"
+                                VerticalAlignment="Center"
+                                Click="BtnRefreshOrders_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="DgOrders" Grid.Row="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№"
+                                Binding="{Binding OrderID}" Width="50"/>
+                            <DataGridTextColumn Header="Код заказа"
+                                Binding="{Binding OrderCode}" Width="180"/>
+                            <DataGridTextColumn Header="Клиент"
+                                Binding="{Binding ClientName}" Width="200"/>
+                            <DataGridTextColumn Header="Дата"
+                                Binding="{Binding CreatedDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100"/>
+                            <DataGridTextColumn Header="Статус"
+                                Binding="{Binding Status}" Width="100"/>
+                            <DataGridTextColumn Header="Время (мин.)"
+                                Binding="{Binding RentalMinutes}" Width="100"/>
+                            <DataGridTextColumn Header="Закрыт"
+                                Binding="{Binding ClosedDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
     </Grid>
 </Window>

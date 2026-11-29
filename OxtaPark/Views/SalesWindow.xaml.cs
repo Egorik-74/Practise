@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -11,16 +10,15 @@ namespace OxtaPark.Views
 {
     /// <summary>
     /// Order entry window for Продавец and Старший смены roles.
+    /// Contains two tabs: new order form and orders history.
     /// </summary>
     public partial class SalesWindow : Window
     {
-        // ── Fields ──────────────────────────────────────────────────────
         private readonly Employee        _currentUser;
-        private readonly DispatcherTimer _timer    = new DispatcherTimer();
+        private readonly DispatcherTimer _timer     = new DispatcherTimer();
         private readonly DateTime        _loginTime = DateTime.Now;
         private Client                   _selectedClient;
 
-        // ── Constructor ─────────────────────────────────────────────────
         public SalesWindow(Employee employee)
         {
             InitializeComponent();
@@ -36,19 +34,14 @@ namespace OxtaPark.Views
         {
             _timer.Interval = TimeSpan.FromSeconds(1);
             _timer.Tick += (s, e) =>
-            {
                 TxtTimer.Text = $"Сессия: {(DateTime.Now - _loginTime):hh\\:mm\\:ss}";
-            };
             _timer.Start();
         }
 
         // ── Services ─────────────────────────────────────────────────────
         private void LoadServices(string search = null)
         {
-            try
-            {
-                LbServices.ItemsSource = ServiceService.GetAll(search);
-            }
+            try { LbServices.ItemsSource = ServiceService.GetAll(search); }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка загрузки услуг:\n{ex.Message}",
@@ -57,17 +50,12 @@ namespace OxtaPark.Views
         }
 
         private void BtnSearchService_Click(object sender, RoutedEventArgs e)
-        {
-            LoadServices(TxtServiceSearch.Text.Trim());
-        }
+            => LoadServices(TxtServiceSearch.Text.Trim());
 
         // ── Clients ──────────────────────────────────────────────────────
         private void LoadAllClients(string search = null)
         {
-            try
-            {
-                DgClients.ItemsSource = ClientService.GetAll(search);
-            }
+            try { DgClients.ItemsSource = ClientService.GetAll(search); }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка загрузки клиентов:\n{ex.Message}",
@@ -87,7 +75,6 @@ namespace OxtaPark.Views
             }
             else if (results.Count > 1)
             {
-                // Let the user pick from the right-side grid
                 DgClients.ItemsSource = results;
                 MessageBox.Show("Найдено несколько клиентов. Дважды щёлкните нужного в таблице справа.",
                     "Выбор клиента", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -101,16 +88,13 @@ namespace OxtaPark.Views
 
         private void SelectClient(Client c)
         {
-            _selectedClient = c;
-            TxtClientInfo.Text =
-                $"{c.FullName}  |  Код: {c.ClientCode}  |  {c.Email}";
+            _selectedClient  = c;
+            TxtClientInfo.Text = $"{c.FullName}  |  Код: {c.ClientCode}  |  {c.Email}";
             TxtClientSearch.Text = c.ClientCode;
         }
 
         private void BtnSearchAllClients_Click(object sender, RoutedEventArgs e)
-        {
-            LoadAllClients(TxtAllClientsSearch.Text.Trim());
-        }
+            => LoadAllClients(TxtAllClientsSearch.Text.Trim());
 
         private void DgClients_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
@@ -118,7 +102,7 @@ namespace OxtaPark.Views
                 SelectClient(c);
         }
 
-        // ── New client modal ──────────────────────────────────────────────
+        // ── New client ───────────────────────────────────────────────────
         private void BtnNewClient_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new NewClientDialog { Owner = this };
@@ -150,10 +134,7 @@ namespace OxtaPark.Views
                 return;
             }
 
-            var selectedServices = LbServices.SelectedItems
-                .Cast<Service>()
-                .ToList();
-
+            var selectedServices = LbServices.SelectedItems.Cast<Service>().ToList();
             if (selectedServices.Count == 0)
             {
                 MessageBox.Show("Выберите хотя бы одну услугу.", "Оформление заказа",
@@ -191,16 +172,32 @@ namespace OxtaPark.Views
                     $"Время проката: {minutes} мин.",
                     "Заказ создан", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Reset form
                 LbServices.SelectedItems.Clear();
                 TxtClientSearch.Clear();
                 TxtClientInfo.Text = string.Empty;
-                TxtMinutes.Text = "60";
-                _selectedClient = null;
+                TxtMinutes.Text    = "60";
+                _selectedClient    = null;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка создания заказа:\n{ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // ── Orders tab ───────────────────────────────────────────────────
+        private void TabOrders_GotFocus(object sender, RoutedEventArgs e)
+            => LoadOrders();
+
+        private void BtnRefreshOrders_Click(object sender, RoutedEventArgs e)
+            => LoadOrders();
+
+        private void LoadOrders()
+        {
+            try { DgOrders.ItemsSource = OrderService.GetAll(); }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки заказов:\n{ex.Message}",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

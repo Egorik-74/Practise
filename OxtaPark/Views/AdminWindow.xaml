@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Охта Парк — Администратор"
-        Height="750" Width="1050"
-        MinHeight="600" MinWidth="800"
+        Height="750" Width="1100"
+        MinHeight="600" MinWidth="860"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BrandLightGrayBrush}">
 
@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Top bar -->
+        <!-- ── Top bar ──────────────────────────────────────────────── -->
         <Border Grid.Row="0" Background="{StaticResource BrandBlueBrush}">
             <Grid Margin="20,0">
                 <Grid.ColumnDefinitions>
@@ -35,45 +35,96 @@
             </Grid>
         </Border>
 
-        <!-- Content -->
-        <Grid Grid.Row="1" Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+        <!-- ── Tab control ──────────────────────────────────────────── -->
+        <TabControl Grid.Row="1" Margin="20" Background="Transparent"
+                    BorderThickness="0">
 
-            <TextBlock Grid.Row="0" Text="История входов в систему"
-                       Style="{StaticResource HeaderText}" Margin="0,0,0,16"/>
+            <!-- ── Tab 1: Login history ─────────────────────────────── -->
+            <TabItem Header="История входов" FontFamily="Segoe UI" FontSize="13">
+                <Grid Margin="0,16,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-            <!-- Filter bar -->
-            <Grid Grid.Row="1" Margin="0,0,0,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="TxtFilter" Grid.Column="0" Style="{StaticResource InputBox}"
-                         Margin="0,0,8,0"
-                         Text="" ToolTip="Фильтр по логину"/>
-                <Button Grid.Column="1" Content="Найти"
-                        Style="{StaticResource SecondaryButton}"
-                        Margin="0,0,8,0" Click="BtnSearch_Click"/>
-                <Button Grid.Column="2" Content="Сбросить"
-                        Style="{StaticResource PrimaryButton}"
-                        Click="BtnReset_Click"/>
-            </Grid>
+                    <!-- Filter bar -->
+                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtFilter" Grid.Column="0"
+                                 Style="{StaticResource InputBox}"
+                                 Margin="0,0,8,0" ToolTip="Фильтр по логину"/>
+                        <Button Grid.Column="1" Content="Найти"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,8,0" Click="BtnSearch_Click"/>
+                        <Button Grid.Column="2" Content="Сбросить"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="BtnReset_Click"/>
+                    </Grid>
 
-            <!-- Data grid -->
-            <DataGrid x:Name="DgHistory" Grid.Row="2">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="#"          Binding="{Binding LogID}"       Width="50"/>
-                    <DataGridTextColumn Header="Логин"      Binding="{Binding Login}"        Width="180"/>
-                    <DataGridTextColumn Header="ФИО"        Binding="{Binding FullName}"     Width="200"/>
-                    <DataGridTextColumn Header="Дата/Время" Binding="{Binding LoginTime, StringFormat='{}{0:dd.MM.yyyy HH:mm:ss}'}" Width="160"/>
-                    <DataGridTextColumn Header="Результат"  Binding="{Binding LoginResult}"  Width="*"/>
-                </DataGrid.Columns>
-            </DataGrid>
-        </Grid>
+                    <DataGrid x:Name="DgHistory" Grid.Row="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"
+                                Binding="{Binding LogID}" Width="50"/>
+                            <DataGridTextColumn Header="Логин"
+                                Binding="{Binding Login}" Width="160"/>
+                            <DataGridTextColumn Header="ФИО"
+                                Binding="{Binding FullName}" Width="200"/>
+                            <DataGridTextColumn Header="Дата / Время"
+                                Binding="{Binding LoginTime, StringFormat='{}{0:dd.MM.yyyy  HH:mm:ss}'}"
+                                Width="170"/>
+                            <DataGridTextColumn Header="Результат"
+                                Binding="{Binding LoginResult}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ── Tab 2: Employees management ─────────────────────── -->
+            <TabItem Header="Сотрудники" FontFamily="Segoe UI" FontSize="13">
+                <Grid Margin="0,16,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Управление учётными записями"
+                               Style="{StaticResource HeaderText}" Margin="0,0,0,12"/>
+
+                    <DataGrid x:Name="DgEmployees" Grid.Row="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                Binding="{Binding EmployeeID}" Width="80"/>
+                            <DataGridTextColumn Header="ФИО"
+                                Binding="{Binding FullName}" Width="220"/>
+                            <DataGridTextColumn Header="Логин"
+                                Binding="{Binding Login}" Width="160"/>
+                            <DataGridTextColumn Header="Роль"
+                                Binding="{Binding RoleName}" Width="140"/>
+                            <DataGridCheckBoxColumn Header="Заблокирован"
+                                Binding="{Binding IsBlocked}" Width="120"/>
+                            <DataGridTextColumn Header="Неудачных попыток"
+                                Binding="{Binding FailedAttempts}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                                HorizontalAlignment="Left" Margin="0,12,0,0">
+                        <Button Content="Разблокировать выбранного"
+                                Style="{StaticResource PrimaryButton}"
+                                Margin="0,0,12,0"
+                                Click="BtnUnblock_Click"/>
+                        <Button Content="Обновить список"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="BtnRefreshEmployees_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
     </Grid>
 </Window>
