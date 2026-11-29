@@ -145,8 +145,8 @@
                 </Grid>
             </TabItem>
 
-            <!-- ── Tab 2: Orders ────────────────────────────────────── -->
-            <TabItem Header="Заказы" FontFamily="Segoe UI" FontSize="13"
+            <!-- ── Tab 2: Orders history (все роли) ────────────────── -->
+            <TabItem Header="Мои заказы" FontFamily="Segoe UI" FontSize="13"
                      GotFocus="TabOrders_GotFocus">
                 <Grid Margin="0,16,0,0">
                     <Grid.RowDefinitions>
@@ -155,7 +155,7 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
-                        <TextBlock Text="История заказов"
+                        <TextBlock Text="Мои заказы"
                                    Style="{StaticResource HeaderText}" Margin="0,0,16,0"/>
                         <Button Content="Обновить"
                                 Style="{StaticResource SecondaryButton}"
@@ -181,6 +181,60 @@
                                 Binding="{Binding ClosedDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ── Tab 3: Order management (Старший смены только) ───── -->
+            <TabItem x:Name="TabManage" Header="Управление заказами"
+                     FontFamily="Segoe UI" FontSize="13"
+                     GotFocus="TabManage_GotFocus" Visibility="Collapsed">
+                <Grid Margin="0,16,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Все заказы смены"
+                                   Style="{StaticResource HeaderText}" Margin="0,0,16,0"/>
+                        <Button Content="Обновить"
+                                Style="{StaticResource SecondaryButton}"
+                                VerticalAlignment="Center"
+                                Click="BtnRefreshAllOrders_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="DgAllOrders" Grid.Row="1"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№"
+                                Binding="{Binding OrderID}" Width="50"/>
+                            <DataGridTextColumn Header="Код заказа"
+                                Binding="{Binding OrderCode}" Width="180"/>
+                            <DataGridTextColumn Header="Клиент"
+                                Binding="{Binding ClientName}" Width="200"/>
+                            <DataGridTextColumn Header="Дата"
+                                Binding="{Binding CreatedDate, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100"/>
+                            <DataGridTextColumn Header="Статус"
+                                Binding="{Binding Status}" Width="110"/>
+                            <DataGridTextColumn Header="Время (мин.)"
+                                Binding="{Binding RentalMinutes}" Width="100"/>
+                            <DataGridTextColumn Header="Сотрудник"
+                                Binding="{Binding EmployeeID}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Action buttons -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                                Margin="0,12,0,0" HorizontalAlignment="Left">
+                        <Button Content="✔ В прокате"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="0,0,10,0"
+                                Click="BtnSetInRental_Click"/>
+                        <Button Content="✖ Закрыть заказ"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="BtnCloseOrder_Click"/>
+                    </StackPanel>
                 </Grid>
             </TabItem>
 

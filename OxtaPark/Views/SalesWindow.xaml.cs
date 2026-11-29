@@ -1,16 +1,18 @@
 using System;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using OxtaPark.Data;
 using OxtaPark.Models;
 using OxtaPark.Services;
 
 namespace OxtaPark.Views
 {
     /// <summary>
-    /// Order entry window for Продавец and Старший смены roles.
-    /// Contains two tabs: new order form and orders history.
+    /// Order entry window for Продавец (RoleID=1) and Старший смены (RoleID=2).
+    /// Старший смены gets an extra "Управление заказами" tab with status controls.
     /// </summary>
     public partial class SalesWindow : Window
     {
@@ -24,7 +26,12 @@ namespace OxtaPark.Views
             InitializeComponent();
             _currentUser = employee;
             TxtRole.Text = $"{employee.FullName}  |  {employee.RoleName}";
-            Title = $"Охта Парк — {employee.RoleName}";
+            Title        = $"Охта Парк — {employee.RoleName}";
+
+            // Show management tab only for Старший смены (RoleID = 2)
+            if (employee.RoleID == 2)
+                TabManage.Visibility = Visibility.Visible;
+
             LoadServices();
             LoadAllClients();
             StartTimer();
@@ -89,8 +96,8 @@ namespace OxtaPark.Views
 
         private void SelectClient(Client c)
         {
-            _selectedClient  = c;
-            TxtClientInfo.Text = $"{c.FullName}  |  Код: {c.ClientCode}  |  {c.Email}";
+            _selectedClient      = c;
+            TxtClientInfo.Text   = $"{c.FullName}  |  Код: {c.ClientCode}  |  {c.Email}";
             TxtClientSearch.Text = c.ClientCode;
         }
 
@@ -103,7 +110,7 @@ namespace OxtaPark.Views
                 SelectClient(c);
         }
 
-        // ── New client ───────────────────────────────────────────────────
+        // ── New client modal ──────────────────────────────────────────────
         private void BtnNewClient_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new NewClientDialog { Owner = this };
@@ -186,7 +193,7 @@ namespace OxtaPark.Views
             }
         }
 
-        // ── Orders tab ───────────────────────────────────────────────────
+        // ── My orders tab ─────────────────────────────────────────────────
         private void TabOrders_GotFocus(object sender, RoutedEventArgs e)
             => LoadOrders();
 
@@ -195,10 +202,76 @@ namespace OxtaPark.Views
 
         private void LoadOrders()
         {
-            try { DgOrders.ItemsSource = OrderService.GetAll(); }
+            try
+            {
+                // Продавец видит только свои заказы
+                var all = OrderService.GetAll();
+                DgOrders.ItemsSource = _currentUser.RoleID == 1
+                    ? all.FindAll(o => o.EmployeeID == _currentUser.EmployeeID)
+                    : all;
+            }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка загрузки заказов:\n{ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // ── Management tab (Старший смены only) ──────────────────────────
+        private void TabManage_GotFocus(object sender, RoutedEventArgs e)
+            => LoadAllOrders();
+
+        private void BtnRefreshAllOrders_Click(object sender, RoutedEventArgs e)
+            => LoadAllOrders();
+
+        private void LoadAllOrders()
+        {
+            try { DgAllOrders.ItemsSource = OrderService.GetAll(); }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки заказов:\n{ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnSetInRental_Click(object sender, RoutedEventArgs e)
+            => SetOrderStatus("В прокате");
+
+        private void BtnCloseOrder_Click(object sender, RoutedEventArgs e)
+            => SetOrderStatus("Закрыта");
+
+        private void SetOrderStatus(string status)
+        {
+            if (!(DgAllOrders.SelectedItem is Order order))
+            {
+                MessageBox.Show("Выберите заказ в таблице.", "Управление заказами",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                using (var conn = DatabaseHelper.GetConnection())
+                {
+                    conn.Open();
+                    string sql = status == "Закрыта"
+                        ? "UPDATE Orders SET Status=@s, ClosedDate=CAST(GETDATE() AS DATE) WHERE OrderID=@id"
+                        : "UPDATE Orders SET Status=@s WHERE OrderID=@id";
+
+                    using (var cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@s",   status);
+                        cmd.Parameters.AddWithValue("@id",  order.OrderID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                MessageBox.Show($"Статус заказа №{order.OrderID} изменён на «{status}».",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                LoadAllOrders();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка изменения статуса:\n{ex.Message}",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
