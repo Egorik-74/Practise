@@ -1,0 +1,109 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="ohta-usecase-clean" name="Use Case">
+    <mxGraphModel dx="1625" dy="967" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="920" width="1000" x="250" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="seller" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=16;" value="Продавец" vertex="1">
+          <mxGeometry height="150" width="100" x="1420" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="senior" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=16;" value="Старший смены" vertex="1">
+          <mxGeometry height="155" width="115" x="35" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Arial;fontSize=16;" value="Администратор" vertex="1">
+          <mxGeometry height="155" width="150" x="1330" y="686.5" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Авторизация" vertex="1">
+          <mxGeometry height="82" width="300" x="570" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Просмотр таймера" vertex="1">
+          <mxGeometry height="82" width="300" x="380" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Оформление заказа" vertex="1">
+          <mxGeometry height="82" width="300" x="360" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="clientsearch" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Поиск клиента" vertex="1">
+          <mxGeometry height="82" width="300" x="910" y="604.5" as="geometry" />
+        </mxCell>
+        <mxCell id="clients" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Просмотр клиентов" vertex="1">
+          <mxGeometry height="82" width="300" x="490" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="addclient" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Добавление клиента" vertex="1">
+          <mxGeometry height="82" width="300" x="680" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="servicesearch" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Поиск услуг" vertex="1">
+          <mxGeometry height="82" width="300" x="260" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="addservices" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Добавление услуг&lt;br&gt;в заказ" vertex="1">
+          <mxGeometry height="92" width="300" x="310" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="history" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Просмотр истории входов" vertex="1">
+          <mxGeometry height="82" width="300" x="850" y="723" as="geometry" />
+        </mxCell>
+        <mxCell id="filter" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=17;" value="Фильтрация истории&lt;br&gt;по логину" vertex="1">
+          <mxGeometry height="82" width="300" x="850" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_auth" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_timer" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="timer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_order" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_clients" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="clients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_addclient" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="addclient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_servicesearch" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="servicesearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seller_addservices" edge="1" parent="1" source="seller" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="addservices">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_auth" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_timer" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="timer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_order" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_clients" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="clients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_addclient" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="addclient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_servicesearch" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="servicesearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="senior_addservices" edge="1" parent="1" source="senior" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="addservices">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_history" edge="1" parent="1" source="admin" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_order_client" edge="1" parent="1" source="order" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" target="clientsearch" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_order_services" edge="1" parent="1" source="order" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" target="addservices" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_addclient" edge="1" parent="1" source="addclient" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" target="order" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_history_filter" edge="1" parent="1" source="history" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" target="filter" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
