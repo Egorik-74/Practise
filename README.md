@@ -17,9 +17,9 @@ WPF-приложение на C# (.NET 4.7.2) + SQL Server для управле
 
 | Логин | Пароль | Роль |
 |-------|--------|------|
-| `fedorov@namecomp.ru` | `8ntwUp` | Администратор |
-| `mironov@namecomp.ru` | `YOyhfR` | Старший смены |
-| `Ivanov@namecomp.ru`  | `2L6KZG` | Продавец |
+| `admin` | `admin123` | Администратор |
+| `senior` | `senior123` | Старший смены |
+| `seller`  | `seller123` | Продавец |
 
 ## Стек
 
